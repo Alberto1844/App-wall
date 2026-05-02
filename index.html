@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#ff0000">
+  <title>Wallpaper App</title>
+  <link rel="stylesheet" href="prova.css">  <!-- Se o CSS estiver na pasta 'css' -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+<audio id="clickSound" src="click.mp3" preload="auto"></audio>
+<header>
+  <h3 class="animado">Mundo das Imagens</h3>
+
+  <input type="text" id="pesquisa" placeholder="Pesquisar...">
+
+  <div class="categorias">
+    <button onclick="mudarCategoria('diversos')">Diversos</button>
+    <button onclick="mudarCategoria('grafites')">Grafites</button>
+    <button onclick="mudarCategoria('Homem arranha')">Homem-Aranha</button>
+  </div>
+
+  <input type="checkbox" id="menu">
+  <label for="menu" class="hamburguer">
+    <span></span><span></span><span></span>
+  </label>
+
+  <ul class="Menu">
+    <img class="Boa" src="foto1.jpg">
+    <a href="definições.html"><i class="fas fa-cogs"></i> Definições</a>
+    <a href="sobre.html"><i class="fas fa-info-circle"></i> Sobre</a>
+    <a href="Ajuda.html"><i class="fas fa-question-circle"></i> Ajuda</a>
+    <a href="contactos.html"><i class="fas fa-phone-alt"></i> Contacto</a>
+    <a href="#" id="sair"><i class="fas fa-sign-out-alt"></i> Sair</a>
+
+  </ul>
+</header>
+
+<div class="container">
+
+  <div id="wallpaperTela">
+    <div id="loading">Carregando...</div>
+    <main id="galeria"></main>
+    <div id="modal"><img id="imgGrande"></div>
+  </div>
+
+</div>
+<div id="overlay"></div>
+
+<button id="fab"><i class="fa fa-arrow-up"></i></button>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <i class="fa fa-home"></i>
+  <i class="fa fa-search"></i>
+  <i class="fa fa-heart"></i>
+  <i class="fa fa-user"></i>
+</div>
+
+<script>
+
+  
+let startX = 0;
+
+document.addEventListener("touchstart", (e) => {
+  startX = e.touches[0].clientX;
+});
+
+document.addEventListener("touchmove", (e) => {
+  let moveX = e.touches[0].clientX;
+
+  // se arrastar para esquerda
+  if (startX - moveX > 80) {
+    document.getElementById("menu").checked = false;
+    overlay.classList.remove("active");
+  }
+});
+  // GALERIA
+let galeria = document.getElementById("galeria");
+let loading = document.getElementById("loading");
+
+let categoriaAtual = "diversos";
+let carregadas = 0;
+let quantidade = 12;
+let total= 203;
+let likes = JSON.parse(localStorage.getItem("likes")) || {};
+let views = JSON.parse(localStorage.getItem("views")) || {};
+let fav = JSON.parse(localStorage.getItem("fav")) || [];
+
+function mudarCategoria(cat) {
+  categoriaAtual = cat;
+  galeria.innerHTML = "";
+  carregadas = 0;
+  carregarImagens();
+}
+
+function carregarImagens() {
+  loading.style.display = "block";
+
+  setTimeout(() => {
+    for (let i = carregadas + 1; i <= carregadas + quantidade; i++) {
+
+      let img = `imagens/${categoriaAtual}/foto${i}.jpg`;
+
+      if (!likes[img]) likes[img] = 0;
+      if (!views[img]) views[img] = 0;
+
+      let div = document.createElement("div");
+      div.classList.add("wall");
+
+      div.innerHTML = `
+        <img src="${img}" loading="lazy">
+        <div class="info">❤️ ${likes[img]} | 👁 ${views[img]}</div>
+        <div class="botoes">
+         <button onclick="darLike('${img}', this)">❤️</button>
+          <button onclick="favoritar('${img}')">⭐</button>
+          <a href="${img}" download class="btn">⬇</a>
+        </div>
+      `;
+
+      galeria.appendChild(div);
+    }
+
+    carregadas += quantidade;
+    loading.style.display = "none";
+  }, 300);
+}
+
+carregarImagens();
+
+function verImagem(src) {
+  views[src]++;
+  localStorage.setItem("views", JSON.stringify(views));
+
+  document.getElementById("imgGrande").src = src;
+  document.getElementById("modal").style.display = "flex";
+}
+
+
+function darLike(img, btn) {
+  if (!likes[img]) likes[img] = 0;
+
+  likes[img]++;
+  localStorage.setItem("likes", JSON.stringify(likes));
+
+  // atualizar número na tela
+  let card = btn.closest(".wall");
+  let info = card.querySelector(".info");
+  info.innerHTML = `❤️ ${likes[img]} | 👁 ${views[img]}`;
+
+  // animação do coração
+  let coracao = document.createElement("div");
+  coracao.innerHTML = "❤️";
+  coracao.classList.add("like-animado");
+  card.appendChild(coracao);
+
+  setTimeout(() => {
+    coracao.remove();
+  }, 600);
+}
+
+function favoritar(img) {
+  if (!fav.includes(img)) {
+    fav.push(img);
+    localStorage.setItem("fav", JSON.stringify(fav));
+  }
+}
+
+function toggleModoNoturno() {
+  document.body.classList.toggle("modo-noturno");
+}
+
+document.getElementById("pesquisa").addEventListener("input", (e) => {
+  let texto = e.target.value.toLowerCase();
+
+  document.querySelectorAll(".wall").forEach(card => {
+    let img = card.querySelector("img").src.toLowerCase();
+    card.style.display = img.includes(texto) ? "block" : "none";
+  });
+});
+
+window.addEventListener("scroll", () => {
+  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 200) {
+    carregarImagens();
+  }
+});
+
+  document.getElementById("sair").addEventListener("click", function () {
+    alert("Você saiu do app.");
+  });
+  
+  document.getElementById("fab").onclick=()=>{
+window.scrollTo({top:0,behavior:"smooth"});
+};
+  
+carregar();
+  
+  document.addEventListener("click",(e)=>{
+if(e.target.tagName==="IMG"){
+imgGrande.src=e.target.src;
+modal.style.display="flex";
+}
+if(e.target==modal){
+modal.style.display="none";
+}
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("Service Worker ativo"))
+    .catch(err => console.log("Erro:", err));
+}
+</script>
+
+</body>
+</html>

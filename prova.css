@@ -1,0 +1,288 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: black;
+  font-family: Arial, sans-serif;
+  
+}
+
+/* Cabeçalho  */
+header {
+  background: #114;
+  padding: 25px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.animado {
+  font-size: 24px;
+  color: #00ff7f;
+  text-shadow:
+    0 0 5px #00ff7f;
+    0 0 10px #00ff7f;
+    0 0 20px #00ff7f;
+    0 0 30px #00ff7f;
+    0 0 40px #00ff7f;
+    0 0 80px #00ff7f;
+}
+
+@keyframes piscar {
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.animado {
+  animation: piscar 1.9s infinite;
+}
+/* PESQUISA  */
+#pesquisa {
+  margin-top: 10px;
+  padding: 8px;
+  width: 90%;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+}
+
+/*  CATEGORIAS  */
+.categorias {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.categorias button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 20px;
+  background: #00ff7f;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/*  MENU  */
+#menu {
+  display: none;
+}
+.hamburguer {
+  position: absolute;
+  right: 20px;
+  top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+.hamburguer span {
+  width: 30px;
+  height: 4px;
+  background: white;
+}
+.Menu {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 240px;
+  height: 100%;
+  background: #114;
+  backdrop-filter: blur(12px);
+  transition: transform 0.9s ease;
+  transform: translateX(-100%);
+  z-index: 2000;
+  box-shadow: 5px 0 25px rgba(0,0,0,0.6);
+}
+
+#menu:checked ~ .Menu {
+  transform: translateX(100%);
+}
+#menu:checked + .hamburguer span:nth-child(1){
+  transform:rotate(45deg) translate(5px,5px);
+}
+#menu:checked + .hamburguer span:nth-child(2){
+  opacity:0;
+}
+#menu:checked + .hamburguer span:nth-child(3){
+  transform:rotate(-45deg) translate(5px,-5px);
+}
+.Menu a {
+  display: block;
+  padding: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.Menu a i {
+  margin-right: 29px;
+}
+.Menu a i.fa-moon {
+  font-size: 18px;
+}
+a:focus {
+  color: black;
+  background: white;
+}
+.Boa {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+/*  CONTAINER  */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ 
+.wall:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.container{
+margin-top:160px;
+padding:10px;
+}
+
+#galeria{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.wall{
+position:relative;
+border-radius:15px;
+overflow:hidden;
+height:220px;
+transition: 0.5s ease;
+  animation: fadeUp 0.5s ease;
+}
+
+.wall img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.info {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 5px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+#loading {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
+/* ANIMAÇÃO DO LIKE */
+.like-animado {
+  position: absolute;
+  font-size: 40px;
+  color: red;
+  animation: explode 0.9s ease;
+  pointer-events: none;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.9);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* botão pressionado */
+.botoes button:active {
+  transform: scale(1.9);
+}
+.botoes {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.botoes button,.btn {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #00ff7f, #00cc66);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botoes button:hover,
+.btn:hover {
+  transform: scale(1.1);
+}
+#fab{
+position:fixed;
+bottom:80px;
+right:20px;
+background:#00ff7f;
+border:none;
+padding:15px;
+border-radius:50%;
+}
+#modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+border-radius: 9px;
+background:black;
+justify-content:center;
+align-items:center;
+z-index: 1000;
+}
+
+#modal img{
+max-width:90%;
+ max-height: 90%;
+}
+
+
+ .bottom-nav{
+position:fixed;
+bottom:0;
+width:100%;
+background:#141424;
+display:flex;
+justify-content:space-around;
+padding:10px;
+}

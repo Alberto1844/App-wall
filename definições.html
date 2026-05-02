@@ -1,0 +1,358 @@
+ <!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Definições</title>
+<link rel="stylesheet" href="prova.css" type="text/css" media="all" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#0f0f0f,#1c1c1c);
+  color:white;
+  min-height:100vh;
+  padding:80px 10px 20px;
+  transition:0.4s;
+}
+
+body.light{
+  background:#f2f2f2;
+  color:black;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  text-align:center;
+  z-index:1000;
+}
+
+.animado{
+  color:#00ff88;
+  animation: piscar 2s infinite;
+}
+
+@keyframes piscar{
+  50%{opacity:0.4;}
+}
+
+.Menu{
+  position:fixed;
+  top:0;
+  left:0;
+  width:260px;
+  height:100%;
+  background: rgba(17,17,68,0.95);
+  backdrop-filter: blur(12px);
+  transform:translateX(-100%);
+  transition:0.4s ease;
+  z-index:2000;
+  padding-top:70px;
+  box-shadow:5px 0 25px rgba(0,0,0,0.6);
+}
+
+/* ABRIR MENU */
+#menu:checked ~ .Menu{
+  transform:translateX(0);
+}
+
+/* PERFIL */
+.Menu .Boa{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:block;
+  margin:0 auto 15px;
+  border:2px solid #00ff88;
+}
+
+/* LINKS */
+.Menu a{
+  display:flex;
+  align-items:center;
+  padding:12px 20px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.Menu a i{
+  margin-right:15px;
+  width:20px;
+  text-align:center;
+}
+
+/* HOVER */
+.Menu a:hover{
+  background:#00ff88;
+  color:#111;
+}
+
+/* LINK ATIVO */
+.Menu a:active{
+  transform:scale(0.97);
+}
+
+/* OVERLAY ESCURO */
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  z-index:1500;
+}
+
+#menu:checked ~ .overlay{
+  display:block;
+}
+
+/* CONTAINER */
+.container{
+  max-width:500px;
+  margin:auto;
+}
+
+/* CARD */
+.card{
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:12px;
+  box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+body.light .card{
+  background:white;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:none;
+  border-radius:8px;
+  background:#222;
+  color:white;
+}
+
+body.light input{
+  background:#eee;
+  color:black;
+}
+
+/* BOTÃO */
+button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background: linear-gradient(45deg,#00ff88,#00ccff);
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+/* FOTO PREVIEW */
+.preview{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-top:10px;
+}
+
+/* SWITCH */
+.switch{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.toggle{
+  width:50px;
+  height:25px;
+  background:#555;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+}
+
+.toggle::before{
+  content:"";
+  width:20px;
+  height:20px;
+  background:white;
+  border-radius:50%;
+  position:absolute;
+  top:2.5px;
+  left:3px;
+  transition:0.3s;
+}
+
+.toggle.active{
+  background:#00ff88;
+}
+
+.toggle.active::before{
+  transform:translateX(25px);
+}
+
+/* NOTIFICAÇÃO */
+#toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#00ff88;
+  color:#111;
+  padding:12px 20px;
+  border-radius:30px;
+  display:none;
+  font-weight:bold;
+}
+
+/* RESPONSIVO */
+@media(max-width:480px){
+  .card{
+    padding:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2 class="animado">Definições</h2>
+<input type="checkbox" id="menu">
+  <label for="menu" class="hamburguer">
+    <span></span><span></span><span></span>
+  </label>
+
+  <ul class="Menu">
+    <img class="Boa" src="foto1.jpg">
+    <a href="definições.html"><i class="fas fa-cogs"></i> Definições</a>
+    <a href="sobre.html"><i class="fas fa-info-circle"></i> Sobre</a>
+    <a href="Ajuda.html"><i class="fas fa-question-circle"></i> Ajuda</a>
+    <a href="contactos.html"><i class="fas fa-phone-alt"></i> Contacto</a>
+    <a href="#" id="sair"><i class="fas fa-sign-out-alt"></i> Sair</a>
+
+  </ul>
+</header>
+
+<div class="container">
+
+  <!-- NOME -->
+  <div class="card">
+    <label>Alterar Nome</label>
+    <input type="text" id="nome" placeholder="Digite novo nome">
+    <button onclick="salvarNome()">Salvar Nome</button>
+  </div>
+
+  <!-- FOTO -->
+  <div class="card">
+    <label>Alterar Foto</label>
+    <input type="file" id="foto" onchange="previewFoto(event)">
+    <img id="preview" class="preview" src="foto1.jpg">
+    <button onclick="salvarFoto()">Guardar Foto</button>
+  </div>
+
+  <!-- SENHA -->
+  <div class="card">
+    <label>Nova Senha</label>
+    <input type="password" placeholder="Digite nova senha">
+    <button onclick="salvarSenha()">Salvar Senha</button>
+  </div>
+
+  <!-- TEMA -->
+  <div class="card switch">
+    <span>Modo Claro</span>
+    <div class="toggle" id="toggle" onclick="mudarTema()"></div>
+  </div>
+
+</div>
+
+<div id="toast">Salvo com sucesso!</div>
+
+<script>
+
+// TOAST
+function showToast(texto){
+  let t = document.getElementById("toast");
+  t.innerHTML = texto;
+  t.style.display = "block";
+
+  setTimeout(()=>{
+    t.style.display = "none";
+  },2000);
+}
+
+// NOME
+function salvarNome(){
+  let nome = document.getElementById("nome").value;
+  localStorage.setItem("nome", nome);
+  showToast("Nome salvo!");
+}
+
+// FOTO PREVIEW
+function previewFoto(event){
+  let img = document.getElementById("preview");
+  img.src = URL.createObjectURL(event.target.files[0]);
+}
+
+// FOTO
+function salvarFoto(){
+  showToast("Foto atualizada!");
+}
+
+// SENHA
+function salvarSenha(){
+  showToast("Senha atualizada!");
+}
+
+// TEMA
+function mudarTema(){
+  let body = document.body;
+  let toggle = document.getElementById("toggle");
+
+  body.classList.toggle("light");
+  toggle.classList.toggle("active");
+
+  localStorage.setItem("tema", body.classList.contains("light"));
+}
+
+// carregar tema
+window.onload = ()=>{
+  if(localStorage.getItem("tema") === "true"){
+    document.body.classList.add("light");
+    document.getElementById("toggle").classList.add("active");
+  }
+}
+
+</script>
+
+</body>
+</html>

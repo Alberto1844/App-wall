@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#0f0f0f,#1c1c1c);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh; /* 🔥 importante */
+  padding:80px 10px 20px; /* espaço pro header */
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  text-align:center;
+  z-index:1000;
+}
+
+.animado{
+  color:#00ff88;
+  animation: piscar 2s infinite;
+}
+
+@keyframes piscar{
+  50%{opacity:0.4;}
+}
+
+/* CARD */
+.container{
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border-radius:15px;
+  padding:25px;
+  width:100%;
+  max-width:420px;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+  animation: fade 0.6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h3{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+/* INPUTS */
+.input-box{
+  position:relative;
+}
+
+.input-box input,
+.input-box textarea{
+  width:100%;
+  padding:14px; /* melhor toque */
+  background:#222;
+  border:none;
+  border-radius:10px;
+  color:white;
+  outline:none;
+  font-size:15px;
+}
+
+.input-box textarea{
+  min-height:120px;
+}
+
+.input-box label{
+  position:absolute;
+  left:12px;
+  top:14px;
+  color:#aaa;
+  font-size:14px;
+  transition:0.3s;
+  pointer-events:none;
+}
+
+.input-box input:focus + label,
+.input-box input:valid + label,
+.input-box textarea:focus + label,
+.input-box textarea:valid + label{
+  top:-8px;
+  font-size:12px;
+  color:#00ff88;
+  background:#111;
+  padding:0 5px;
+}
+
+/* BOTÃO */
+button{
+  margin-top:10px;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background: linear-gradient(45deg,#00ff88,#00ccff);
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+/* LOADING */
+.loading{
+  display:none;
+  text-align:center;
+  margin-top:10px;
+}
+
+.loading span{
+  width:10px;
+  height:10px;
+  background:#00ff88;
+  display:inline-block;
+  border-radius:50%;
+  margin:3px;
+  animation:bounce 0.6s infinite alternate;
+}
+
+.loading span:nth-child(2){animation-delay:0.2s;}
+.loading span:nth-child(3){animation-delay:0.4s;}
+
+@keyframes bounce{
+  from{transform:translateY(0);}
+  to{transform:translateY(-10px);}
+}
+
+#msg{
+  text-align:center;
+  margin-top:10px;
+  font-weight:bold;
+  color:#00ff88;
+}
+#menu{
+  display:none;
+}
+
+/* BOTÃO HAMBURGUER */
+.hamburguer{
+  position:absolute;
+  right:20px;
+  top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  z-index:3000;
+}
+
+.hamburguer span{
+  width:28px;
+  height:3px;
+  background:#fff;
+  border-radius:5px;
+  transition:0.3s;
+}
+
+/* ANIMAÇÃO X */
+#menu:checked + .hamburguer span:nth-child(1){
+  transform:rotate(45deg) translate(5px,5px);
+}
+#menu:checked + .hamburguer span:nth-child(2){
+  opacity:0;
+}
+#menu:checked + .hamburguer span:nth-child(3){
+  transform:rotate(-45deg) translate(5px,-5px);
+}
+
+/* MENU LATERAL */
+.Menu{
+  position:fixed;
+  top:0;
+  left:0;
+  width:260px;
+  height:100%;
+  background: rgba(17,17,68,0.95);
+  backdrop-filter: blur(12px);
+  transform:translateX(-100%);
+  transition:0.4s ease;
+  z-index:2000;
+  padding-top:70px;
+  box-shadow:5px 0 25px rgba(0,0,0,0.6);
+}
+
+/* ABRIR MENU */
+#menu:checked ~ .Menu{
+  transform:translateX(0);
+}
+
+/* PERFIL */
+.Menu .Boa{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:block;
+  margin:0 auto 15px;
+  border:2px solid #00ff88;
+}
+
+/* LINKS */
+.Menu a{
+  display:flex;
+  align-items:center;
+  padding:12px 20px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.Menu a i{
+  margin-right:15px;
+  width:20px;
+  text-align:center;
+}
+
+/* HOVER */
+.Menu a:hover{
+  background:#00ff88;
+  color:#111;
+}
+
+/* LINK ATIVO */
+.Menu a:active{
+  transform:scale(0.97);
+}
+
+/* OVERLAY ESCURO */
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  z-index:1500;
+}
+
+#menu:checked ~ .overlay{
+  display:block;
+}
+
+/* 🔥 RESPONSIVIDADE REAL */
+
+/* Tablet */
+@media (max-width: 768px){
+  .container{
+    padding:20px;
+  }
+}
+
+/* Mobile pequeno */
+@media (max-width: 480px){
+  body{
+    padding:70px 8px 20px;
+  }
+
+  .container{
+    border-radius:12px;
+    padding:18px;
+  }
+
+  .input-box input,
+  .input-box textarea{
+    font-size:14px;
+    padding:12px;
+  }
+
+  button{
+    font-size:15px;
+    padding:13px;
+  }
+}
+
+/* Telas muito pequenas */
+@media (max-width: 360px){
+  h3{
+    font-size:16px;
+  }
+
+  .animado{
+    font-size:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2 class="animado">Contacto</h2>
+ <input type="checkbox" id="menu">
+
+<label for="menu" class="hamburguer">
+  <span></span>
+  <span></span>
+  <span></span>
+</label>
+
+<ul class="Menu">
+  <img class="Boa" src="foto1.jpg">
+
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="definições.html"><i class="fas fa-cogs"></i> Definições</a>
+  <a href="sobre.html"><i class="fas fa-info-circle"></i> Sobre</a>
+  <a href="Ajuda.html"><i class="fas fa-question-circle"></i> Ajuda</a>
+  <a href="contactos.html"><i class="fas fa-phone-alt"></i> Contacto</a>
+  <a href="#"><i class="fas fa-sign-out-alt"></i> Sair</a>
+</ul>
+
+<div class="overlay" onclick="fecharMenu()"></div>
+</header>
+
+<div class="container">
+
+  <h3>Fale comigo</h3>
+
+  <form onsubmit="enviarMensagem(event)">
+
+    <div class="input-box">
+      <input type="text" id="nome" required>
+      <label>Nome</label>
+    </div>
+
+    <br>
+
+    <div class="input-box">
+      <input type="email" id="email" required>
+      <label>Email</label>
+    </div>
+
+    <br>
+
+    <div class="input-box">
+      <textarea id="mensagem" required></textarea>
+      <label>Mensagem</label>
+    </div>
+
+    <button id="btn">Enviar Mensagem</button>
+
+    <div class="loading" id="loading">
+      <span></span><span></span><span></span>
+    </div>
+
+    <p id="msg"></p>
+
+  </form>
+
+</div>
+
+<script>
+
+function enviarMensagem(e){
+  e.preventDefault();
+
+  let btn = document.getElementById("btn");
+  let loading = document.getElementById("loading");
+  let msg = document.getElementById("msg");
+
+  btn.style.display = "none";
+  loading.style.display = "block";
+
+  setTimeout(()=>{
+    loading.style.display = "none";
+    btn.style.display = "block";
+
+    msg.innerHTML = "✅ Mensagem enviada com sucesso!";
+    
+    document.querySelector("form").reset();
+  },2000);
+}
+function fecharMenu(){
+  document.getElementById("menu").checked = false;
+}
+
+</script>
+
+</body>
+</html>
